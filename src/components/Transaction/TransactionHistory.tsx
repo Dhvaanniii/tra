@@ -7,7 +7,7 @@ import autoTable from 'jspdf-autotable';
 import { formatDate } from '../../lib/date';
 import '../../styles/dashboard.css';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || `${window.location.origin}/api`;
 const TRANSACTION_TYPES = ['Purchase', 'Redemption', 'Switch', 'X-SIP'];
 
 // Transaction history component
@@ -74,7 +74,9 @@ export function TransactionHistory() {
   const loadTransactions = async () => {
     try {
       const token = localStorage.getItem('auth_token');
-      const res = await fetch(`${API_URL}/transactions`, {
+      const c_code = client?.c_code ? String(client.c_code).trim() : '';
+      const url = `${API_URL}/transactions${c_code ? `?c_code=${encodeURIComponent(c_code)}` : ''}`;
+      const res = await fetch(url, {
         headers: { Authorization: token ? `Bearer ${token}` : '' },
       });
       const data = await res.json();
@@ -140,13 +142,38 @@ export function TransactionHistory() {
     setEditingId(transaction.id);
     setEditData({
       amount: transaction.amount,
-      units: transaction.units,
+      units: transaction.transaction_type === 'Purchase' ? 0 : transaction.units,
     });
   };
 
   // Save edited transaction
   const handleSaveEdit = async (id: number) => {
     try {
+      const original = transactions.find(t => t.id === id);
+      if (!original) throw new Error('Transaction not found');
+
+      const type = original.transaction_type;
+      const allUnits = original.all_units;
+      const amountVal = Number(editData.amount) || 0;
+      const unitsVal = Number(editData.units) || 0;
+
+      if (type === 'Purchase') {
+        if (amountVal <= 0) throw new Error('Purchase allows amount mode only. Enter valid amount');
+        // Units should not be edited for Purchase
+      } else if (type === 'Redemption' || type === 'Switch') {
+        if (allUnits) {
+          if (amountVal > 0 || unitsVal > 0) throw new Error('All Units selected: Amount and Units must be empty');
+        } else {
+          const hasAmount = amountVal > 0;
+          const hasUnits = unitsVal > 0;
+          if ((hasAmount && hasUnits) || (!hasAmount && !hasUnits)) {
+            throw new Error('Enter either Amount OR Units (only one allowed)');
+          }
+        }
+      } else if (type === 'X-SIP') {
+        // SIP amount not required; allow zero
+      }
+
       const token = localStorage.getItem('auth_token');
       const res = await fetch(`${API_URL}/transactions/${id}`, {
         method: 'PUT',
@@ -155,8 +182,8 @@ export function TransactionHistory() {
           Authorization: token ? `Bearer ${token}` : '',
         },
       body: JSON.stringify({
-        amount: editData.amount ?? 0,
-        units: editData.units ?? 0,
+        amount: amountVal,
+        units: unitsVal,
       }),
       });
       const data = await res.json();
@@ -225,7 +252,7 @@ export function TransactionHistory() {
       t.transaction_type,
       t.scheme_name || t.scheme_code || '-',
       t.scheme_amc || '-',
-      `₹${t.amount.toFixed(2)}`,
+      `INR ${t.amount.toFixed(2)}`,
       t.units.toFixed(4),
       t.folio_no || '-',
       t.status,
@@ -376,9 +403,17 @@ export function TransactionHistory() {
                       <input
                         type="number"
                         value={editData.amount || 0}
-                        onChange={(e) => setEditData({ ...editData, amount: parseFloat(e.target.value) || 0 })}
+                        onChange={(e) => {
+                          const v = parseFloat(e.target.value) || 0;
+                          const isPurchase = transaction.transaction_type === 'Purchase';
+                          const isXSIP = transaction.transaction_type === 'X-SIP';
+                          const next: Partial<Transaction> = { ...editData, amount: v };
+                          if (!isPurchase && !isXSIP && v > 0) next.units = 0;
+                          setEditData(next);
+                        }}
                         className="table-input"
                         step="0.01"
+                        disabled={transaction.all_units}
                       />
                     ) : (
                       <>₹{transaction.amount.toFixed(2)}</>
@@ -389,9 +424,15 @@ export function TransactionHistory() {
                       <input
                         type="number"
                         value={editData.units || 0}
-                        onChange={(e) => setEditData({ ...editData, units: parseFloat(e.target.value) || 0 })}
+                        onChange={(e) => {
+                          const v = parseFloat(e.target.value) || 0;
+                          const next: Partial<Transaction> = { ...editData, units: v };
+                          if (v > 0) next.amount = 0;
+                          setEditData(next);
+                        }}
                         className="table-input"
                         step="0.0001"
+                        disabled={transaction.transaction_type === 'Purchase' || transaction.transaction_type === 'X-SIP' || transaction.all_units}
                       />
                     ) : (
                       <>{transaction.units.toFixed(4)}</>
@@ -399,7 +440,7 @@ export function TransactionHistory() {
                   </td>
                   <td>{transaction.folio_no || '-'}</td>
                   <td>
-                    <span className={`badge ${transaction.status === 'Completed' ? 'badge-info' : 'badge-warning'}`}>
+                    <span className={`badge ${transaction.status === 'Completed' ? 'badge-success' : 'badge-warning'}`}>
                       {transaction.status}
                     </span>
                   </td>

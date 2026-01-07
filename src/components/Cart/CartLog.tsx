@@ -6,7 +6,7 @@ import autoTable from 'jspdf-autotable';
 import { formatDate } from '../../lib/date';
 import '../../styles/dashboard.css';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || `${window.location.origin}/api`;
 
 interface CartLogProps {
   onClose: () => void;
@@ -62,7 +62,7 @@ export function CartLog({ onClose }: CartLogProps) {
       t.transaction_type || '-',
       t.scheme_name || t.scheme_code || '-',
       (t as any).scheme_amc || '-',
-      `₹${(t.amount || 0).toFixed(2)}`,
+      `INR ${(t.amount || 0).toFixed(2)}`,
       (t.units || 0).toFixed(4),
       t.folio_no || '-',
       t.status || '-',
@@ -192,7 +192,7 @@ export function CartLog({ onClose }: CartLogProps) {
                       </td>
                       <td>{transaction.folio_no || '-'}</td>
                       <td>
-                        <span className={`badge ${transaction.status === 'Completed' ? 'badge-info' : 'badge-warning'}`}>
+                        <span className={`badge ${transaction.status === 'Completed' ? 'badge-success' : 'badge-warning'}`}>
                           {transaction.status || 'Pending'}
                         </span>
                       </td>

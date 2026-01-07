@@ -14,6 +14,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const REQUIRE_LOGIN_ON_START = (import.meta.env.VITE_REQUIRE_LOGIN_ON_START ?? 'false') === 'true';
 
 // Auth provider component
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -23,30 +24,58 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Load user session on mount
   useEffect(() => {
-    const token = localStorage.getItem('auth_token');
-    if (!token) {
-      setLoading(false);
-      return;
-    }
-
-    (async () => {
+    const checkAuth = async () => {
       try {
-        const res = await fetch(`${API_URL}/me`, { headers: { Authorization: `Bearer ${token}` } });
-        if (!res.ok) {
-          localStorage.removeItem('auth_token');
+        if (REQUIRE_LOGIN_ON_START) {
+          localStorage.removeItem("auth_token");
           setLoading(false);
           return;
         }
-        const data = await res.json();
-        setUser(data.user);
-        setClient(data.client);
-      } catch (error) {
-        console.error('Error loading session:', error);
-        localStorage.removeItem('auth_token');
+        const token = localStorage.getItem("auth_token");
+        if (!token) {
+          try {
+            const demoRes = await fetch(`${API_URL}/auth/demo-client`);
+            if (demoRes.ok) {
+              const demoData = await demoRes.json();
+              setUser(null);
+              setClient(demoData.client || null);
+            }
+          } catch {
+            setUser(null);
+            setClient(null);
+          } finally {
+            setLoading(false);
+          }
+          return;
+        }
+
+        const res = await fetch(`${API_URL}/auth/me`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          setUser(data.user || null);
+          setClient(data.client || null);
+        } else if (res.status === 404) {
+          // Endpoint doesn't exist, clear token
+          localStorage.removeItem("auth_token");
+          setUser(null);
+          setClient(null);
+        }
+      } catch (err) {
+        console.error("Auth check failed:", err);
+        localStorage.removeItem("auth_token");
+        setUser(null);
+        setClient(null);
       } finally {
         setLoading(false);
       }
-    })();
+    };
+
+    checkAuth();
   }, []);
 
   // Sign in with email/password

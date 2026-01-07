@@ -4,7 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { Client } from '../../lib/types';
 import '../../styles/dashboard.css';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || `${window.location.origin}/api`;
 
 interface UserProfileProps {
   onClose: () => void;

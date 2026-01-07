@@ -6,39 +6,34 @@ import { CartLog } from './CartLog';
 import { formatDate } from '../../lib/date';
 import '../../styles/dashboard.css';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || `${window.location.origin}/api`;
 
-// Validation constants
-const VALIDATION_RULES = {
-  MIN_AMOUNT: 100,
-  MAX_AMOUNT: 10000000,
-  MIN_UNITS: 0.0001,
-  MAX_UNITS: 1000000,
-};
 
 // Cart view component
 export function CartView({ refreshKey }: { refreshKey: number }) {
-  const { user } = useAuth();
+  const { user, client } = useAuth();
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editAmount, setEditAmount] = useState('');
   const [editUnits, setEditUnits] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [validationError, setValidationError] = useState('');
+  
   const [showCartLog, setShowCartLog] = useState(false);
 
   // Load cart items
   useEffect(() => {
-    if (user) loadCart();
+    if (client?.c_code || user) loadCart();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, refreshKey]);
+  }, [user, client, refreshKey]);
 
   // Load cart from API
   const loadCart = async () => {
     try {
       const token = localStorage.getItem('auth_token');
-      const res = await fetch(`${API_URL}/cart`, {
+      const c_code = client?.c_code ? String(client.c_code).trim() : '';
+      const url = `${API_URL}/cart${c_code ? `?c_code=${encodeURIComponent(c_code)}` : ''}`;
+      const res = await fetch(url, {
         headers: { Authorization: token ? `Bearer ${token}` : '' },
       });
       const data = await res.json();
@@ -48,12 +43,13 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
       console.error('Error loading cart:', err);
     }
   };
-
   // Remove item from cart
   const handleRemove = async (id: number) => {
     try {
       const token = localStorage.getItem('auth_token');
-      const res = await fetch(`${API_URL}/cart/${id}`, {
+      const c_code = client?.c_code ? String(client.c_code).trim() : '';
+      const url = `${API_URL}/cart/${id}${c_code ? `?c_code=${encodeURIComponent(c_code)}` : ''}`;
+      const res = await fetch(url, {
         method: 'DELETE',
         headers: { Authorization: token ? `Bearer ${token}` : '' },
       });
@@ -68,59 +64,54 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
     }
   };
 
-  // Validate input values
-  const validateInput = (amount: string, units: string): string | null => {
-    const amountNum = parseFloat(amount);
-    const unitsNum = parseFloat(units);
-
-    if (isNaN(amountNum) || amountNum <= 0) {
-      return 'Amount must be a valid positive number';
-    }
-    if (amountNum < VALIDATION_RULES.MIN_AMOUNT) {
-      return `Minimum amount is ₹${VALIDATION_RULES.MIN_AMOUNT}`;
-    }
-    if (amountNum > VALIDATION_RULES.MAX_AMOUNT) {
-      return `Maximum amount is ₹${VALIDATION_RULES.MAX_AMOUNT.toLocaleString('en-IN')}`;
-    }
-    if (isNaN(unitsNum) || unitsNum <= 0) {
-      return 'Units must be a valid positive number';
-    }
-    if (unitsNum < VALIDATION_RULES.MIN_UNITS) {
-      return `Minimum units is ${VALIDATION_RULES.MIN_UNITS}`;
-    }
-    if (unitsNum > VALIDATION_RULES.MAX_UNITS) {
-      return `Maximum units is ${VALIDATION_RULES.MAX_UNITS.toLocaleString('en-IN')}`;
-    }
-    return null;
-  };
+  
 
   // Start editing item
   const handleEdit = (item: CartItem) => {
     setEditingId(item.id);
     setEditAmount(item.amount.toString());
-    setEditUnits(item.units.toString());
-    setValidationError('');
+    setEditUnits(item.transaction_type === 'Purchase' || item.transaction_type === 'X-SIP' ? '' : item.units.toString());
   };
 
   // Save edited item
   const handleSaveEdit = async (id: number) => {
-    const validationErr = validateInput(editAmount, editUnits);
-    if (validationErr) {
-      setValidationError(validationErr);
-      return;
-    }
-
     try {
+      const item = cartItems.find(ci => ci.id === id);
+      if (!item) throw new Error('Cart item not found');
+
+      const amountVal = parseFloat(editAmount) || 0;
+      const unitsVal = parseFloat(editUnits) || 0;
+
+      if (item.transaction_type === 'Purchase') {
+        if (amountVal <= 0) throw new Error('Purchase allows amount mode only. Enter valid amount');
+      } else if (item.transaction_type === 'X-SIP') {
+        if (item.all_units) {
+          if (amountVal > 0 || unitsVal > 0) throw new Error('All Units selected: Amount and Units must be empty');
+        }
+        if (unitsVal > 0) throw new Error('Units are not applicable for X-SIP');
+        // amount may be 0 or greater
+      } else {
+        if (item.all_units) {
+          if (amountVal > 0 || unitsVal > 0) throw new Error('All Units selected: Amount and Units must be empty');
+        } else {
+          if ((amountVal > 0 && unitsVal > 0) || (amountVal <= 0 && unitsVal <= 0)) {
+            throw new Error('Enter either Amount OR Units (only one allowed)');
+          }
+        }
+      }
+
       const token = localStorage.getItem('auth_token');
-      const res = await fetch(`${API_URL}/cart/${id}`, {
+      const c_code = client?.c_code ? String(client.c_code).trim() : '';
+      const url = `${API_URL}/cart/${id}${c_code ? `?c_code=${encodeURIComponent(c_code)}` : ''}`;
+      const res = await fetch(url, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           Authorization: token ? `Bearer ${token}` : '',
         },
         body: JSON.stringify({
-          amount: parseFloat(editAmount),
-          units: parseFloat(editUnits),
+          amount: amountVal,
+          units: unitsVal,
         }),
       });
       if (!res.ok) {
@@ -128,7 +119,6 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
         throw new Error(data.error || 'Error updating item');
       }
       setEditingId(null);
-      setValidationError('');
       loadCart();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error updating item');
@@ -140,7 +130,6 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
     setEditingId(null);
     setEditAmount('');
     setEditUnits('');
-    setValidationError('');
   };
 
   // Execute cart order with validation
@@ -150,21 +139,14 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
       return;
     }
 
-    // Validate all items before execution
-    for (const item of cartItems) {
-      const validationErr = validateInput(item.amount.toString(), item.units.toString());
-      if (validationErr) {
-        setError(`Invalid data in cart: ${validationErr}`);
-        return;
-      }
-    }
-
     setLoading(true);
     setError('');
 
     try {
       const token = localStorage.getItem('auth_token');
-      const res = await fetch(`${API_URL}/cart/execute`, {
+      const c_code = client?.c_code ? String(client.c_code).trim() : '';
+      const url = `${API_URL}/cart/execute${c_code ? `?c_code=${encodeURIComponent(c_code)}` : ''}`;
+      const res = await fetch(url, {
         method: 'POST',
         headers: { Authorization: token ? `Bearer ${token}` : '' },
       });
@@ -229,12 +211,7 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
         </div>
       )}
 
-      {validationError && (
-        <div className="card-error">
-          <AlertCircle className="w-5 h-5" style={{ marginRight: '0.5rem' }} />
-          {validationError}
-        </div>
-      )}
+      
 
       {cartItems.length === 0 ? (
         <div className="empty-state">
@@ -285,13 +262,18 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
                         <input
                           type="number"
                           value={editAmount}
-                          onChange={(e) => setEditAmount(e.target.value)}
-                          className="table-input"
-                          step="0.01"
-                          min={VALIDATION_RULES.MIN_AMOUNT}
-                          max={VALIDATION_RULES.MAX_AMOUNT}
-                          placeholder="Amount"
-                        />
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setEditAmount(v);
+                        if (item.transaction_type !== 'Purchase' && item.transaction_type !== 'X-SIP' && parseFloat(v) > 0) {
+                          setEditUnits('');
+                        }
+                      }}
+                      className="table-input"
+                      step="0.01"
+                      placeholder="Amount"
+                      disabled={item.all_units}
+                    />
                       ) : (
                         <span style={{ fontWeight: '500' }}>₹{(item.amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                       )}
@@ -301,13 +283,18 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
                         <input
                           type="number"
                           value={editUnits}
-                          onChange={(e) => setEditUnits(e.target.value)}
-                          className="table-input"
-                          step="0.0001"
-                          min={VALIDATION_RULES.MIN_UNITS}
-                          max={VALIDATION_RULES.MAX_UNITS}
-                          placeholder="Units"
-                        />
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setEditUnits(v);
+                        if (parseFloat(v) > 0) {
+                          setEditAmount('');
+                        }
+                      }}
+                      className="table-input"
+                      step="0.0001"
+                      placeholder="Units"
+                      disabled={item.transaction_type === 'Purchase' || item.transaction_type === 'X-SIP' || item.all_units}
+                    />
                       ) : (
                         <>{(item.units || 0).toFixed(4)}</>
                       )}
@@ -389,13 +376,7 @@ export function CartView({ refreshKey }: { refreshKey: number }) {
                   </p>
               </div>
             </div>
-            <div style={{ marginTop: '1rem', padding: '0.75rem', backgroundColor: '#fff', borderRadius: '0.375rem', fontSize: '0.875rem', color: '#6b7280' }}>
-              <p>
-                <strong>Note:</strong> Minimum investment: ₹{VALIDATION_RULES.MIN_AMOUNT.toLocaleString('en-IN')} | 
-                Maximum investment: ₹{VALIDATION_RULES.MAX_AMOUNT.toLocaleString('en-IN')} | 
-                All transactions will be processed on execution.
-              </p>
-            </div>
+            
           </div>
         </>
       )}

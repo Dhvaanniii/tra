@@ -1,10 +1,7 @@
 import { useState, useEffect } from 'react';
-import { useAuth } from '../../../contexts/AuthContext';
-import { Client } from '../../../lib/types';
-import '../../../styles/transactions.css';
+import '../../styles/transactions.css';
 
 export function TransactionFilters() {
-  const { user, client } = useAuth();
   const today = new Date().toISOString().split('T')[0]; // Format: YYYY-MM-DD
   
   const [fromDate, setFromDate] = useState(today);

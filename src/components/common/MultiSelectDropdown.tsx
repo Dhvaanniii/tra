@@ -114,14 +114,14 @@ export function MultiSelectDropdown({
           </button>
           <div className="multi-select-options">
             {sortedOptions.map((option) => (
-              <label key={option.value} className="multi-select-option">
+              <div key={option.value} className="multi-select-option checkbox-container">
                 <input
                   type="checkbox"
                   checked={values.includes(option.value)}
                   onChange={() => toggleValue(option.value)}
                 />
-                <span>{option.label}</span>
-              </label>
+                <span className="checkbox-label">{option.label}</span>
+              </div>
             ))}
             {sortedOptions.length === 0 && <div className="empty-state">No options</div>}
           </div>

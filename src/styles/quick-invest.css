@@ -1,0 +1,243 @@
+.quick-invest-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+}
+
+.quick-invest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.quick-invest-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.selected-fund-card {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f8fafc;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+}
+
+.fund-icon-large {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #f0f1f4;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-right: 1rem;
+}
+
+.fund-details h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.fund-nav {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+.amount-section {
+  margin-bottom: 2rem;
+}
+
+.amount-label {
+  display: block;
+  font-size: 0.875rem;
+  color: #475569;
+  margin-bottom: 0.5rem;
+}
+
+.amount-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.currency-symbol {
+  position: absolute;
+  left: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.amount-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: 2px solid #cbd5e1;
+  border-radius: 0.75rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.amount-input:focus {
+  border-color: #1e40af;
+}
+
+.investment-type-toggle {
+  display: flex;
+  background-color: #f1f5f9;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.type-btn {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  background: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.type-btn.active {
+  background-color: #1e40af;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.proceed-btn {
+  width: auto;
+  padding: 0.75rem 1.15rem;
+  min-height: 42px;
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: white;
+  border: none;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.25);
+}
+
+.proceed-btn:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.proceed-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #334155;
+}
+
+.secure-badge {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+/* Transaction form overrides inside popup */
+.quick-invest-container .form-field input,
+.quick-invest-container .form-field select,
+.quick-invest-container .form-field textarea {
+  min-height: 48px;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.quick-invest-container .searchable-select-input {
+  min-height: 48px;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+}
+.quick-invest-container .searchable-select-trigger {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+.quick-invest-container .scheme-type-pills {
+  background-color: #f1f5f9;
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+  border: 1px solid #e5e7eb;
+}
+
+.quick-invest-container .form-actions {
+  justify-content: stretch;
+}
+.quick-invest-container .form-actions .primary-button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.35);
+}
+.quick-invest-container .form-actions .primary-button:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary) 100%);
+}
+.quick-invest-container .form-actions .secondary-button {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+/* Remove section separators for cleaner look */
+.quick-invest-container .form-section {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 1rem;
+}
+.quick-invest-container .form-section h3 {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Grid alignment inside popup */
+.quick-invest-container .form-row {
+  gap: 1.25rem;
+  align-items: end;
+}
+.quick-invest-container .form-row.two {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.quick-invest-container .form-row.three {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.quick-invest-container .form-row.four {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}

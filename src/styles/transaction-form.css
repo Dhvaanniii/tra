@@ -1,0 +1,656 @@
+.dashboard-card .form-section { 
+  background: var(--color-surface); 
+  border: 1px solid var(--color-border); 
+  border-radius: 12px; 
+  padding: 1.5rem; 
+  box-shadow: 0 8px 24px rgba(0,0,0,0.04); 
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card .form-section:hover { 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+}
+
+.dashboard-card .form-section h3 { 
+  margin: 0 0 1rem; 
+  letter-spacing: -0.01em; 
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.dashboard-card .form-section h4 { 
+  margin: 0 0 1rem; 
+  font-weight: 600; 
+  color: var(--color-text);
+  font-size: 1.1rem;
+}
+
+.dashboard-card .form-row { 
+  display: grid; 
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.dashboard-card .form-row.four { 
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+}
+
+.dashboard-card .form-row.three { 
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+}
+
+.dashboard-card .form-row.two { 
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+}
+
+.dashboard-card .form-row.one { 
+  grid-template-columns: 1fr; 
+}
+
+.dashboard-card .form-field { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.dashboard-card .form-field label { 
+  font-weight: 600; 
+  color: var(--color-text);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-card .form-field.required label::after {
+  content: " *";
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.dashboard-card .form-field input,
+.dashboard-card .form-field select,
+.dashboard-card .form-field textarea { 
+  width: 100%; 
+  border: 1px solid var(--color-border); 
+  border-radius: 8px; 
+  padding: 0.7rem 0.85rem; 
+  background: var(--color-bg); 
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.95rem;
+  min-height: 44px;
+}
+
+.dashboard-card .form-field textarea { 
+  min-height: 120px; 
+  resize: vertical; 
+}
+
+.dashboard-card .form-field input:focus,
+.dashboard-card .form-field select:focus,
+.dashboard-card .form-field textarea:focus { 
+  outline: none; 
+  border-color: var(--color-primary); 
+  background: var(--color-surface); 
+  box-shadow: 0 0 0 3px var(--ring-primary);
+  transform: translateY(-1px);
+}
+
+.dashboard-card .form-field input:disabled,
+.dashboard-card .form-field select:disabled,
+.dashboard-card .form-field textarea:disabled {
+  background: #f8fafc;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.dashboard-card .form-field .field-error {
+  color: #dc2626;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.dashboard-card .form-checkbox,
+.dashboard-card .inline-checkbox { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.6rem; 
+  font-weight: 600; 
+  color: var(--color-text); 
+  padding: 0.4rem 0;
+  transition: all 0.2s ease;
+}
+
+.dashboard-card .form-checkbox:hover,
+.dashboard-card .inline-checkbox:hover {
+  transform: translateX(2px);
+}
+
+.dashboard-card .form-section .field-hint { 
+  color: var(--color-text-muted); 
+  font-size: 0.85rem; 
+  margin-top: 0.25rem;
+  padding-left: 0.1rem;
+}
+
+.dashboard-card .form-section + .form-section { 
+  margin-top: 1.5rem; 
+}
+
+/* Transaction top bar */
+.transaction-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+.transaction-client-primary {
+  font-weight: 700;
+  color: var(--color-text);
+}
+.transaction-client-secondary {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+.transaction-topbar-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Improved Checkbox styles */
+.dashboard-card .checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.4rem 0;
+  transition: all 0.2s ease;
+}
+
+.dashboard-card .checkbox-container:hover {
+  color: var(--color-primary);
+}
+
+.dashboard-card .checkbox-container input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.dashboard-card .checkbox-container input[type="checkbox"]:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--ring-primary);
+}
+
+.dashboard-card .checkbox-container input[type="checkbox"]:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m5.5 8.5 2 2 4-4'/%3e%3c/svg%3e");
+}
+
+.dashboard-card .checkbox-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+/* Scheme Type Pills */
+.scheme-type-pills {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scheme-type-pill {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.scheme-type-pill:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-200);
+  transform: translateY(-1px);
+}
+
+.scheme-type-pill.active {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: var(--color-surface);
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.3);
+}
+/* Disabled pills when fund preselected */
+.scheme-type-pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Ensure SearchableSelect search input is light */
+.searchable-select-dropdown input {
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.searchable-select-dropdown input:focus {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--ring-primary);
+}
+
+/* BSE Panel */
+.bse-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: #f9fafb;
+}
+
+.metric-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--color-border);
+}
+
+.metric-unit {
+  background-color: var(--primary-50);
+  color: var(--primary-800);
+  border-color: var(--primary-200);
+}
+
+.metric-value {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+.bse-title {
+  margin: 0 0 0.75rem 0;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.bse-grid .form-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.bse-grid .form-field input,
+.bse-grid .form-field select {
+  min-height: 42px;
+}
+
+/* Make BSE SearchableSelect match Scheme select sizing */
+.bse-grid .searchable-select-input {
+  min-height: 42px;
+}
+.bse-grid .searchable-select-trigger {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.92rem;
+}
+
+/* Modal-like polish */
+.quick-invest-container {
+  backdrop-filter: blur(2px);
+}
+
+/* Amount inputs styled like investment card */
+.form-field:has(input[name="amount"]),
+.form-field:has(input[name="installment_amount"]),
+.form-field:has(input[name="switch_amount"]),
+.form-field:has(input[name="redeem_amount"]),
+.form-field:has(input[name="withdrawal_amount"]),
+.form-field:has(input[name="stp_amount"]),
+.form-field:has(input[name="investment_amount"]) {
+  position: relative;
+}
+
+.form-field:has(input[name="amount"])::before,
+.form-field:has(input[name="installment_amount"])::before,
+.form-field:has(input[name="switch_amount"])::before,
+.form-field:has(input[name="redeem_amount"])::before,
+.form-field:has(input[name="withdrawal_amount"])::before,
+.form-field:has(input[name="stp_amount"])::before,
+.form-field:has(input[name="investment_amount"])::before {
+  content: "₹";
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #334155;
+  pointer-events: none;
+}
+
+.form-field:has(input[name="amount"]) input,
+.form-field:has(input[name="installment_amount"]) input,
+.form-field:has(input[name="switch_amount"]) input,
+.form-field:has(input[name="redeem_amount"]) input,
+.form-field:has(input[name="withdrawal_amount"]) input,
+.form-field:has(input[name="stp_amount"]) input,
+.form-field:has(input[name="investment_amount"]) input {
+  padding-left: 2.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-width: 2px;
+  border-color: #cbd5e1;
+  border-radius: 0.75rem;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.form-field:has(input[name="amount"]) input:focus,
+.form-field:has(input[name="installment_amount"]) input:focus,
+.form-field:has(input[name="switch_amount"]) input:focus,
+.form-field:has(input[name="redeem_amount"]) input:focus,
+.form-field:has(input[name="withdrawal_amount"]) input:focus,
+.form-field:has(input[name="stp_amount"]) input:focus,
+.form-field:has(input[name="investment_amount"]) input:focus {
+  border-color: var(--color-primary);
+}
+
+/* Placeholder and text spacing */
+.dashboard-card .form-field input::placeholder,
+.dashboard-card .form-field textarea::placeholder {
+  color: var(--color-text-muted);
+}
+.dashboard-card .form-field label {
+  margin-bottom: 0.4rem;
+}
+
+/* Distinct styling for Bal Unit and Current Value */
+.form-field:has(input[name="bal_unit"]) input {
+  background-color: var(--primary-50);
+  border-color: var(--primary-200);
+  color: var(--primary-800);
+  font-weight: 600;
+}
+
+.form-field:has(input[name="current_value"]) {
+  position: relative;
+}
+.form-field:has(input[name="current_value"])::before {
+  content: "₹";
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #065f46;
+  pointer-events: none;
+}
+.form-field:has(input[name="current_value"]) input {
+  padding-left: 2.4rem;
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+  font-weight: 700;
+}
+
+/* Hidden field class */
+.hidden {
+  display: none !important;
+}
+
+/* Smooth animations and transitions */
+.dashboard-card .form-field input,
+.dashboard-card .form-field select,
+.dashboard-card .form-field textarea {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in animation for form sections */
+.dashboard-card .form-section {
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Enhanced focus animations */
+.dashboard-card .form-field input:focus,
+.dashboard-card .form-field select:focus,
+.dashboard-card .form-field textarea:focus {
+  animation: focusGlow 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes focusGlow {
+  from {
+    box-shadow: 0 0 0 3px var(--ring-primary);
+  }
+  to {
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.4);
+  }
+}
+
+/* Smooth transitions for interactive elements */
+.scheme-type-pill {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scheme-type-pill:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.scheme-type-pill.active {
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+/* Smooth expansion for form sections */
+.expandable-section {
+  max-height: 1000px;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.expandable-section.collapsed {
+  max-height: 0;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+/* Pulse animation for required fields */
+.dashboard-card .form-field.required label {
+  position: relative;
+}
+
+.dashboard-card .form-field.required label::after {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* Smooth toggle for checkboxes and radio buttons */
+.dashboard-card .checkbox-container input[type="checkbox"] {
+  transition: all 0.2s ease;
+}
+
+.dashboard-card .checkbox-container input[type="checkbox"]:checked {
+  animation: checkmarkPulse 0.3s ease;
+}
+
+@keyframes checkmarkPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive behavior for different screen sizes */
+
+/* Large screens (desktop) */
+@media (min-width: 1024px) {
+  .dashboard-card .form-row.four { 
+    grid-template-columns: repeat(4, 1fr); 
+  }
+  
+  .dashboard-card .form-row.three { 
+    grid-template-columns: repeat(3, 1fr); 
+  }
+  
+  .dashboard-card .form-row.two { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+/* Medium screens (tablets) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dashboard-card .form-row.four { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+  
+  .dashboard-card .form-row.three { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+  
+  .dashboard-card .form-row.two { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .dashboard-card .form-section {
+    padding: 1.25rem;
+  }
+}
+
+/* Small screens (mobile) */
+@media (max-width: 767px) {
+  .dashboard-card .form-row.four, 
+  .dashboard-card .form-row.three, 
+  .dashboard-card .form-row.two { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .dashboard-card .form-section {
+    padding: 1rem;
+    margin: 0.75rem 0;
+  }
+  
+  .dashboard-card .form-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .dashboard-card .form-field input,
+  .dashboard-card .form-field select,
+  .dashboard-card .form-field textarea {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.9rem;
+    min-height: 42px;
+  }
+  
+  .scheme-type-pills {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  
+  .scheme-type-pill {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .dashboard-card .form-section {
+    padding: 0.8rem;
+  }
+  
+  .dashboard-card .form-section h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .dashboard-card .form-field {
+    gap: 0.4rem;
+  }
+  
+  .dashboard-card .form-field label {
+    font-size: 0.85rem;
+  }
+  
+  .dashboard-card .form-field input,
+  .dashboard-card .form-field select,
+  .dashboard-card .form-field textarea {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.85rem;
+    min-height: 40px;
+  }
+  
+  .dashboard-card .form-checkbox,
+  .dashboard-card .inline-checkbox {
+    gap: 0.4rem;
+    padding: 0.3rem 0;
+  }
+  
+  .dashboard-card .checkbox-container {
+    gap: 0.4rem;
+    padding: 0.3rem 0;
+  }
+}

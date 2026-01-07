@@ -1,21 +1,5 @@
 /* Trading Platform Theme - Professional Design */
 
-:root {
-  --color-primary: #6366f1;
-  --color-primary-hover: #818cf8;
-  --color-primary-dark: #4f46e5;
-  --ring-primary: rgba(99, 102, 241, 0.35);
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-border: #e5e7eb;
-  --primary-50: #eef2ff;
-  --primary-100: #e0e7ff;
-  --primary-200: #c7d2fe;
-  --primary-800: #1e3a8a;
-}
-
 /* Dashboard container */
 .dashboard-shell {
   min-height: 100vh;
@@ -469,15 +453,6 @@
   border-color: rgba(14, 165, 233, 0.3);
   color: #f8fafc;
   transform: translateY(-1px);
-}
-
-.secondary-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  background: var(--color-border);
-  color: var(--color-text);
-  border-color: var(--color-border);
-  transform: none;
 }
 
 .secondary-button:active {

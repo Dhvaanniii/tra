@@ -1,62 +1,42 @@
-# Transaction Management System
+## Project Structure
+- `src/` — React frontend (Vite)
 
-A modern mutual fund transaction management system with cart functionality, built with React, TypeScript, and Flask.
-
-## Features
-
-- 🛒 Shopping cart functionality for transactions
-- 📊 Support for multiple transaction types (Purchase, Redemption, Switch, X-SIP)
-- 🔍 Advanced searchable dropdowns
-- 📱 Responsive design with modern UI/UX
-- 🔐 Secure authentication
-- 💾 SQLite database backend
-
-## Tech Stack
-
-**Frontend:**
-- React 18
-- TypeScript
-- Vite
-- Lucide React (icons)
-
-**Backend:**
-- Python Flask
-- SQLite
-- JWT Authentication
-
-## Installation
-
-### Frontend
-
+## 1) Clone and Install
 ```bash
-cd src
-npm install
+# clone
+ git clone <your_repo_url>
+ cd Transaction-main/Transaction-main
+ 
+ # install frontend deps (root)
+ npm install
+```
+
+## 2) Configure Environment
+
+### Frontend `.env`
+Create `.env` at project root for Firebase:
+```env
+VITE_FIREBASE_API_KEY=... 
+VITE_FIREBASE_AUTH_DOMAIN=...
+VITE_FIREBASE_PROJECT_ID=...
+VITE_FIREBASE_STORAGE_BUCKET=...
+VITE_FIREBASE_MESSAGING_SENDER_ID=...
+VITE_FIREBASE_APP_ID=...
+```
+
+## 3) Run in Development (without PM2)
+```bash
 npm run dev
 ```
+- Frontend: Vite dev server (default `http://localhost:5173`)
 
-### Backend
-
+## 5) Production Frontend (optional)
+For production, build the frontend and serve static files:
 ```bash
-cd server
-pip install -r requirements.txt
-python app.py
+# Build
+npm run build
+
+# Serve with PM2 (simple SPA hosting)
+pm2 serve dist 5173 --spa --name transaction-frontend
+pm2 save
 ```
-
-## Transaction Types
-
-- **Purchase**: Amount-only mode
-- **Redemption**: Amount or Units mode with "All Units" option
-- **Switch**: Transfer between schemes with Amount or Units
-- **X-SIP**: Systematic Investment Plan with frequency options
-
-## Screenshots
-
-[Add screenshots here]
-
-## License
-
-MIT License
-
-## Author
-
-[Your Name]
